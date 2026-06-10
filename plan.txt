@@ -1,0 +1,813 @@
+# Real Estate CRM & Analytics Platform Architecture
+
+## 1. Objective
+
+Build a lightweight, scalable Real Estate CRM and Analytics Platform focused on:
+
+* Deal management
+* Client management
+* Property management
+* Agent performance
+* Pipeline forecasting
+* Financial analytics
+* Follow-up automation
+* Risk detection
+
+The system should prioritize usability, quick navigation, and actionable insights rather than displaying raw data everywhere.
+
+Authentication is out of scope.
+
+---
+
+# 2. Recommended Technology Stack
+
+## Backend
+
+* FastAPI
+* SQLAlchemy ORM
+* Alembic
+* PostgreSQL
+
+Reason:
+
+* Lightweight
+* Runs locally
+* Production-ready
+* Strong ecosystem
+* Easy API generation
+
+## Background Jobs
+
+* APScheduler
+
+Used for:
+
+* Follow-up alerts
+* Risk scans
+* Forecast refreshes
+
+## Data Processing
+
+* Pandas
+* NumPy
+
+Used for:
+
+* KPI calculations
+* Forecasting
+* Analytics
+
+## Machine Learning
+
+* Scikit-Learn
+
+Used for:
+
+* Deal close prediction
+* Revenue forecasting
+
+## Frontend
+
+* React
+* TypeScript
+* Vite
+* TanStack Query
+* Material UI
+
+Reason:
+
+* Fast development
+* Enterprise dashboard standard
+* Strong table and chart ecosystem
+
+## Charts
+
+* Recharts
+
+---
+
+# 3. High Level Navigation
+
+1. Dashboard
+2. Deals
+3. Clients
+4. Properties
+5. Listings
+6. Agents
+7. Pipeline
+8. Follow Up Center
+9. Risk Center
+10. Analytics
+11. Campaigns
+
+No page should duplicate large amounts of information from another page.
+
+---
+
+# 4. Dashboard (Landing Page)
+
+Purpose:
+Executive overview.
+
+## KPI Cards
+
+* Active Deals
+* Total Pipeline Value
+* Weighted Pipeline Value
+* Total Gross Commission
+* Deals Closing This Month
+* Follow Ups Due Today
+* High Risk Deals
+* Monthly Target Attainment
+
+## Widgets
+
+### Revenue Forecast
+
+Source:
+
+* Pipeline
+* Brokerage Summary
+
+### Deal Stage Funnel
+
+Source:
+
+* Deals
+* Deal Stage Log
+
+### Agent Leaderboard
+
+Source:
+
+* Monthly Commission
+* Annual Targets
+
+### Follow Up Alerts
+
+Top pending follow-ups.
+
+### High Risk Deals
+
+Top risk deals requiring attention.
+
+### Campaign Performance Snapshot
+
+Top campaigns by ROI.
+
+Actions:
+
+* View Deal
+* Schedule Follow Up
+* Open Risk Center
+
+---
+
+# 5. Deals Page
+
+Purpose:
+Primary deal management workspace.
+
+## Deal List
+
+Columns
+
+* Deal ID
+* Client
+* Agent
+* Property
+* Current Stage
+* Deal Status
+* Deal Value
+* Probability
+* Days Inactive
+* Expected Close Date
+* Urgency
+
+## Filters
+
+* Agent
+* City
+* Deal Status
+* Stage
+* Urgency
+* Close Date
+* Probability
+
+## Deal Details Drawer/Page
+
+### Deal Information
+
+From Deals
+
+### Timeline
+
+From Deal Stage Log
+
+Display:
+
+* Stage history
+* Time spent per stage
+
+### Activities
+
+From Deal Activity Log
+
+Display:
+
+* Calls
+* Meetings
+* Follow-ups
+* Outcomes
+
+### Communication Summary
+
+From Transcript Index
+
+Display:
+
+* Sentiment
+* Topics
+* Keywords
+
+### Deal Health Score
+
+Display score and risk factors.
+
+---
+
+# 6. Clients Page
+
+Purpose:
+Client relationship management.
+
+## Client List
+
+Columns
+
+* Client Name
+* Type
+* City
+* Budget Range
+* Assigned Agent
+* Lead Source
+* Registration Date
+
+## Client Profile
+
+### Personal Information
+
+From Clients
+
+### Active Deals
+
+From Deals
+
+### Activity History
+
+From Deal Activity Log
+
+### Communication Summary
+
+From Transcript Index
+
+Display:
+
+* Sentiment trend
+* Common topics
+* Engagement frequency
+
+### Preferred Contact Information
+
+From Clients
+
+---
+
+# 7. Properties Page
+
+Purpose:
+Property inventory management.
+
+## Property List
+
+Columns
+
+* Property Name
+* Property Type
+* City
+* Builder
+* Asking Price
+* Status
+* Bedrooms
+* Area
+
+## Property Details
+
+### Property Information
+
+From Properties
+
+### Location Map
+
+Latitude
+Longitude
+
+### Related Listings
+
+From Listings
+
+### Associated Deals
+
+From Deals
+
+---
+
+# 8. Listings Page
+
+Purpose:
+Listing performance tracking.
+
+## Listing Table
+
+Columns
+
+* Property
+* Agent
+* Status
+* Days On Market
+* Current Price
+* Showings
+* Tours
+* Offers
+
+## Listing Detail
+
+### Pricing History
+
+### Market Activity
+
+* Showings
+* Tours
+* Offers
+
+### Listing Lifecycle
+
+* Start Date
+* Expiry Date
+* Renewals
+
+### Buyer Feedback
+
+From Listings
+
+---
+
+# 9. Agents Page
+
+Purpose:
+Agent management and performance.
+
+## Agent Directory
+
+Columns
+
+* Name
+* City
+* Designation
+* Performance Tier
+* Experience
+* Active Status
+
+## Agent Profile
+
+### Agent Information
+
+From Agents
+
+### Current Deals
+
+From Deals
+
+### Pipeline Value
+
+From Pipeline
+
+### Commission Performance
+
+From Monthly Commission
+
+### Target Progress
+
+From Annual Targets
+
+### Performance Metrics
+
+* Deals Closed
+* Gross GCI
+* Net GCI
+* Target Attainment
+* Annual Run Rate
+
+---
+
+# 10. Pipeline Page
+
+Purpose:
+Revenue forecasting and deal forecasting.
+
+## Pipeline Overview
+
+KPIs
+
+* Pipeline Value
+* Weighted Pipeline Value
+* Expected Commission
+* Forecasted Revenue
+
+## Stage Funnel
+
+From Pipeline
+
+## Forecast Table
+
+Columns
+
+* Deal
+* Agent
+* Probability
+* Weighted GCI
+* Expected Close Date
+* Forecast Revenue
+
+## Revenue Forecast Widget
+
+Monthly projections.
+
+---
+
+# 11. Follow Up Center
+
+Purpose:
+Centralized follow-up management.
+
+## Follow Up Queue
+
+Generated from:
+
+Deals
+Deal Activity Log
+
+Rules
+
+* No activity threshold exceeded
+* Closing date approaching
+* High value deal inactive
+* High urgency deal inactive
+
+## Table
+
+Columns
+
+* Deal
+* Client
+* Agent
+* Days Inactive
+* Urgency
+* Last Activity
+* Recommended Action
+
+## Quick Actions
+
+* Call
+* Email
+* Schedule Meeting
+* Mark Complete
+
+---
+
+# 12. Risk Center
+
+Purpose:
+Immediate risk detection.
+
+## Risk Queue
+
+Generated from:
+
+Deals
+Deal Stage Log
+Pipeline
+Transcript Index
+
+## Risk Indicators
+
+### Inactivity Risk
+
+Days inactive too high
+
+### Contract Risk
+
+Contract expiry approaching
+
+### Stage Stagnation
+
+Too long in stage
+
+### Sentiment Risk
+
+Negative sentiment
+
+### Probability Risk
+
+Probability declining
+
+## Table
+
+Columns
+
+* Deal
+* Risk Score
+* Risk Type
+* Potential Revenue Impact
+* Recommended Action
+
+---
+
+# 13. Analytics Section
+
+Contains multiple analytics pages.
+
+---
+
+## 13.1 Predicted vs Actual
+
+Purpose:
+Forecast accuracy.
+
+### Metrics
+
+* Predicted Close Date vs Actual
+* Predicted Revenue vs Actual
+* Forecast Accuracy
+* Revenue Variance
+
+### Sources
+
+Deals
+Deal Stage Log
+Pipeline
+Annual Targets
+Brokerage Summary
+
+---
+
+## 13.2 Financial Performance
+
+Purpose:
+Financial monitoring.
+
+### KPI Cards
+
+* Total Gross GCI
+* Total Net GCI
+* Broker Retained
+* Deals Closed
+* Avg Deal Value
+* Target Attainment
+
+### Charts
+
+Monthly trends
+
+### Agent Performance Contribution
+
+### Target Achievement Analysis
+
+### Revenue Breakdown
+
+Sources
+
+Monthly Commission
+Annual Targets
+Brokerage Summary
+
+---
+
+## 13.3 Deal Health Score
+
+Purpose:
+Early warning system.
+
+### Score Components
+
+* Days inactive
+* Stage duration
+* Close probability
+* Contract expiry
+* Urgency
+* Lost reason history
+
+### Outputs
+
+* Healthy
+* Watchlist
+* High Risk
+
+---
+
+## 13.4 Agent Performance Tracker
+
+Purpose:
+Performance benchmarking.
+
+### Metrics
+
+* Gross GCI
+* Net GCI
+* Deals Closed
+* YTD Revenue
+* Target Achievement
+
+### Ranking
+
+* Top performers
+* Underperformers
+* On track agents
+
+---
+
+## 13.5 Client Engagement Summary
+
+Purpose:
+Relationship analytics.
+
+### Metrics
+
+* Activity frequency
+* Call duration
+* Sentiment trend
+* Engagement score
+
+### Sources
+
+Deal Activity Log
+Transcript Index
+Deals
+
+---
+
+# 14. Campaigns Page
+
+Purpose:
+Marketing ROI tracking.
+
+## Campaign List
+
+Columns
+
+* Campaign
+* Channel
+* Spend
+* Leads Generated
+* Qualified Leads
+* Deals Converted
+* ROI
+
+## Campaign Detail
+
+### Spend Trend
+
+### Revenue Attribution
+
+### Conversion Funnel
+
+Lead Generated
+→ Qualified
+→ Converted
+
+### Channel Comparison
+
+Compare campaign channels.
+
+Source
+
+Campaign Spend
+
+---
+
+# 15. API Standardization
+
+## Response Format
+
+Success
+
+{
+"success": true,
+"message": "",
+"data": {}
+}
+
+Error
+
+{
+"success": false,
+"message": "",
+"errors": []
+}
+
+## Pagination
+
+{
+"items": [],
+"total": 0,
+"page": 1,
+"page_size": 20
+}
+
+## Versioning
+
+/api/v1/
+
+---
+
+# 16. Backend Folder Structure
+
+src/
+
+api/
+
+* dashboard.py
+* deals.py
+* clients.py
+* properties.py
+* listings.py
+* agents.py
+* pipeline.py
+* followups.py
+* risks.py
+* analytics.py
+* campaigns.py
+
+core/
+
+* database.py
+* security.py
+* scheduler.py
+
+models/
+
+* agent.py
+* client.py
+* property.py
+* deal.py
+* deal_stage_log.py
+* deal_activity_log.py
+* listing.py
+* transcript.py
+* monthly_commission.py
+* annual_target.py
+* pipeline.py
+* campaign_spend.py
+* brokerage_summary.py
+
+repositories/
+
+schemas/
+
+services/
+
+* dashboard_service.py
+* deal_service.py
+* client_service.py
+* property_service.py
+* listing_service.py
+* agent_service.py
+* pipeline_service.py
+* followup_service.py
+* risk_service.py
+* analytics_service.py
+* campaign_service.py
+
+utils/
+
+* forecasting.py
+* scoring.py
+* calculations.py
+* transformers.py
+
+config.py
+
+main.py
+
+---
+
+# 17. Design Principles
+
+* Dashboard shows only actionable summaries.
+* Every page owns a specific business responsibility.
+* Avoid duplicate tables across pages.
+* Detail pages contain drill-down information.
+* Follow-up and risk management are separate operational workflows.
+* Analytics pages focus on trends and prediction, not transaction management.
+* All data entities must appear in the area where users naturally expect them.
+* Navigation should allow reaching any deal, client, property, or agent within 3 clicks.
