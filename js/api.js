@@ -28,6 +28,19 @@ window.api = {
 
     // Get specific mock data based on endpoint pattern to keep UI functional
     getMockData(endpoint) {
+        if (endpoint.includes('financial-performance')) {
+            return {
+                success: true,
+                data: [
+                    { month_label: "May 2024", total_gross_gci_inr: 6810000, monthly_target_inr: 8249995 },
+                    { month_label: "Jun 2024", total_gross_gci_inr: 5752000, monthly_target_inr: 8249995 },
+                    { month_label: "Jul 2024", total_gross_gci_inr: 5301000, monthly_target_inr: 8249995 },
+                    { month_label: "Aug 2024", total_gross_gci_inr: 5869000, monthly_target_inr: 8249995 },
+                    { month_label: "Sep 2024", total_gross_gci_inr: 6655000, monthly_target_inr: 8249995 },
+                    { month_label: "Oct 2024", total_gross_gci_inr: 8785000, monthly_target_inr: 8249995 }
+                ]
+            };
+        }
         if (endpoint.includes('dashboard')) {
             return {
                 success: true,

@@ -8,6 +8,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const appContent = document.getElementById('app-content');
     const pageTitle = document.getElementById('page-title');
     const navItems = document.querySelectorAll('.nav-item');
+    const searchInput = document.querySelector('.search-bar input');
+
+    // Global Search Functionality
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            // Find all table rows in the current view
+            const tableRows = document.querySelectorAll('#app-content table tbody tr');
+            
+            tableRows.forEach(row => {
+                // If the row contains a th, it's probably a header or empty state, skip hiding it
+                if (row.querySelector('th') || row.querySelector('.empty-state')) {
+                    return;
+                }
+                const text = row.textContent.toLowerCase();
+                if (text.includes(query)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    }
 
     // Routing Logic
     const routes = {
