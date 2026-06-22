@@ -11,8 +11,10 @@
 ### Step 2: Start Frontend Server
 ```bash
 cd "Real estate Dashboard /dashboard using antigravity /frontend"
-python3 -m http.server 8000
-# Visit http://localhost:8000 in browser
+python3 -m http.server 3000
+# Visit http://localhost:3000 in browser
+
+# Note: Backend API still runs on http://127.0.0.1:8000
 ```
 
 ### Step 3: Check Browser Console

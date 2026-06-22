@@ -1,6 +1,5 @@
-const API_BASE_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-    ? 'http://localhost:8000/api/v1'
-    : '/api/v1';
+// Backend API always runs on port 8000, frontend may run on different port
+const API_BASE_URL = 'http://localhost:8000/api/v1';
 
 class ApiService {
     static async fetch(endpoint, options = {}) {

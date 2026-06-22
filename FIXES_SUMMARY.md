@@ -164,11 +164,13 @@ Deals Hub → Active Deals
 ## Testing Instructions
 
 ### Quick Verification (2 minutes)
-1. Open http://localhost:8000 in browser
-2. Dashboard should load (charts and KPIs visible)
-3. Click "Deals Hub" → "Active Deals"
-4. Verify table shows deals with all columns filled
-5. Open DevTools Console (F12) → should be error-free
+1. Start frontend: `python3 -m http.server 3000`
+2. Open http://localhost:3000 in browser
+3. Dashboard should load (charts and KPIs visible)
+4. Click "Deals Hub" → "Active Deals"
+5. Verify table shows deals with all columns filled
+6. Open DevTools Console (F12) → should be error-free
+*Note: Backend API runs on http://localhost:8000*
 
 ### Comprehensive Testing (10 minutes)
 Follow the testing checklist in `TESTING_GUIDE.md`:

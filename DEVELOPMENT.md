@@ -15,22 +15,25 @@
 cd "Real estate Dashboard /dashboard using antigravity /frontend"
 ```
 
-3. Serve the application:
+3. Serve the application on port 3000:
 ```bash
-# Using Python 3
-python3 -m http.server 8000
+# Using Python 3 on port 3000
+python3 -m http.server 3000
 
 # Using Node.js (http-server)
-npx http-server
+npx http-server -p 3000
 
 # Using VS Code Live Server extension
 # Right-click index.html → Open with Live Server
+# (Configure to use port 3000 in settings)
 ```
 
 4. Open browser to:
 ```
-http://localhost:8000
+http://localhost:3000
 ```
+
+**Note**: Backend API runs on port 8000, frontend runs on port 3000
 
 ## Development Workflow
 
