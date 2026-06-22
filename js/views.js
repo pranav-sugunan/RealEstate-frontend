@@ -109,7 +109,7 @@ window.renderDashboard = async () => {
         latest_gross_gci = 0, gross_mom_growth_pct = 0, forecast_confidence_pct = 0, target_achievement_pct = 0,
         latest_agent_earnings = 0, agent_mom_growth_pct = 0, latest_net_commission = 0, net_commission_mom_growth_pct = 0,
         top_performing_month = '', active_revenue_deals = 0, financial_performance_detail = [], recent_agent_earnings_sparkline = [],
-        stage_counts = {} } = dashboardRes.data || {};
+        stage_counts = {}, active_deals_trend_pct = 0, pipeline_value_trend_pct = 0, agent_split_pct = 60, broker_split_pct = 30, team_split_pct = 10 } = dashboardRes.data || {};
     const followUps = (followUpsRes.items || followUpsRes.data || []);
     // Filter to only high urgency follow-ups, excluding Closed Lost and Expired
     const highUrgencyFollowUps = followUps.filter(f => 
@@ -178,10 +178,15 @@ console.log('Rendered alertsSection HTML:', alertsSection);
     // Stage counts are now loaded directly from the backend dashboard summary endpoint
 // active_deals is now correctly computed by the backend from the deals CSV
 
+const activeDealsTrendStr = active_deals_trend_pct >= 0 ? `+${active_deals_trend_pct}%` : `${active_deals_trend_pct}%`;
+const activeDealsTrendClass = active_deals_trend_pct >= 0 ? 'up' : 'down';
+const pipelineTrendStr = pipeline_value_trend_pct >= 0 ? `+${pipeline_value_trend_pct}%` : `${pipeline_value_trend_pct}%`;
+const pipelineTrendClass = pipeline_value_trend_pct >= 0 ? 'up' : 'down';
+
 const html = `
     <div class="kpi-grid">
-        ${window.components.createKPICard('Active Deals', active_deals, 'briefcase', '+12%', 'up')}
-        ${window.components.createKPICard('Pipeline Value', window.components.formatCurrency(total_pipeline_value), 'coins', '+5%', 'up')}
+        ${window.components.createKPICard('Active Deals', active_deals, 'briefcase', activeDealsTrendStr, activeDealsTrendClass)}
+        ${window.components.createKPICard('Pipeline Value', window.components.formatCurrency(total_pipeline_value), 'coins', pipelineTrendStr, pipelineTrendClass)}
         ${window.components.createKPICard('Follow Ups Due', follow_ups_due, 'calendar-check')}
         ${window.components.createKPICard('High Risk Deals', high_risk_deals, 'alert-triangle')}
     </div>
@@ -291,9 +296,9 @@ const html = `
                         </div>
                     </div>
                     <div class="fp-splits-distribution">
-                        <span class="fp-split-badge"><span class="fp-split-dot" style="background:#10b981"></span>Agent: <strong>60%</strong></span>
-                        <span class="fp-split-badge"><span class="fp-split-dot" style="background:#047857"></span>Broker: <strong>30%</strong></span>
-                        <span class="fp-split-badge"><span class="fp-split-dot" style="background:#34d399"></span>Team: <strong>10%</strong></span>
+                        <span class="fp-split-badge"><span class="fp-split-dot" style="background:#10b981"></span>Agent: <strong>${agent_split_pct}%</strong></span>
+                        <span class="fp-split-badge"><span class="fp-split-dot" style="background:#047857"></span>Broker: <strong>${broker_split_pct}%</strong></span>
+                        <span class="fp-split-badge"><span class="fp-split-dot" style="background:#34d399"></span>Team: <strong>${team_split_pct}%</strong></span>
                     </div>
                 </div>
 
@@ -321,24 +326,24 @@ const html = `
                         </div>
                         <div class="fp-bar-group">
                             <div class="fp-bar-labels">
-                                <span class="fp-bar-name">Agent Splits (60%)</span>
-                                <span class="fp-bar-val">${window.components.formatCurrency(latest_gross_gci * 0.6)}</span>
+                                <span class="fp-bar-name">Agent Splits (${agent_split_pct}%)</span>
+                                <span class="fp-bar-val">${window.components.formatCurrency(latest_gross_gci * (agent_split_pct / 100))}</span>
                             </div>
-                            <div class="fp-bar-track"><div class="fp-bar-fill" style="width: 60%; background: #6ee7b7;"></div></div>
+                            <div class="fp-bar-track"><div class="fp-bar-fill" style="width: ${agent_split_pct}%; background: #6ee7b7;"></div></div>
                         </div>
                         <div class="fp-bar-group">
                             <div class="fp-bar-labels">
-                                <span class="fp-bar-name">Team Splits (10%)</span>
-                                <span class="fp-bar-val">${window.components.formatCurrency(latest_gross_gci * 0.1)}</span>
+                                <span class="fp-bar-name">Team Splits (${team_split_pct}%)</span>
+                                <span class="fp-bar-val">${window.components.formatCurrency(latest_gross_gci * (team_split_pct / 100))}</span>
                             </div>
-                            <div class="fp-bar-track"><div class="fp-bar-fill" style="width: 10%; background: #a7f3d0;"></div></div>
+                            <div class="fp-bar-track"><div class="fp-bar-fill" style="width: ${team_split_pct}%; background: #a7f3d0;"></div></div>
                         </div>
                         <div class="fp-bar-group">
                             <div class="fp-bar-labels">
-                                <span class="fp-bar-name">Net Commission (30%)</span>
+                                <span class="fp-bar-name">Net Commission (${broker_split_pct}%)</span>
                                 <span class="fp-bar-val">${window.components.formatCurrency(latest_net_commission)}</span>
                             </div>
-                            <div class="fp-bar-track"><div class="fp-bar-fill" style="width: 30%; background: #047857;"></div></div>
+                            <div class="fp-bar-track"><div class="fp-bar-fill" style="width: ${broker_split_pct}%; background: #047857;"></div></div>
                         </div>
                     </div>
                 </div>
@@ -364,14 +369,7 @@ const html = `
         const ctx = document.getElementById('revenueChart');
         if (ctx) {
             if (window.chartInstances['revenueChart']) window.chartInstances['revenueChart'].destroy();
-            const rfDetail = revenue_forecast_detail.length ? revenue_forecast_detail : [
-                {month:'Jan',actual:0.75,target:0.82,forecast:0.79},
-                {month:'Feb',actual:0.88,target:0.82,forecast:0.84},
-                {month:'Mar',actual:0.93,target:0.82,forecast:0.91},
-                {month:'Apr',actual:0.81,target:0.82,forecast:0.88},
-                {month:'May',actual:0.75,target:0.82,forecast:0.79},
-                {month:'Jun',actual:null,target:0.82,forecast:0.80}
-            ];
+            const rfDetail = revenue_forecast_detail;
             const rfLabels = rfDetail.map(d => d.month);
             const rfActual = rfDetail.map(d => d.actual);
             const rfTarget = rfDetail.map(d => d.target);
@@ -476,14 +474,7 @@ const html = `
         if (finCtx) {
             if (window.chartInstances['financialChart']) window.chartInstances['financialChart'].destroy();
             
-            const finDetail = financial_performance_detail.length ? financial_performance_detail : [
-                {month:'Jan',gross:1.5,net:1.0,target:2.0,forecast:1.6},
-                {month:'Feb',gross:2.0,net:1.4,target:2.0,forecast:1.8},
-                {month:'Mar',gross:1.8,net:1.2,target:2.0,forecast:1.9},
-                {month:'Apr',gross:2.5,net:1.75,target:2.0,forecast:2.3},
-                {month:'May',gross:2.2,net:1.54,target:2.0,forecast:2.1},
-                {month:'Jun',gross:3.0,net:2.1,target:2.0,forecast:2.6}
-            ];
+            const finDetail = financial_performance_detail;
             const finLabels = finDetail.map(d => d.month);
             const finGross = finDetail.map(d => d.gross);
             const finNet = finDetail.map(d => d.net);

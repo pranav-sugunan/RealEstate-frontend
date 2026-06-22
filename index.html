@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,54 +16,37 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="styles.css?v=5">
 </head>
+
 <body>
     <div class="app-container">
         <!-- Sidebar Navigation -->
         <aside class="sidebar">
             <div class="widget-header"><i data-lucide="building-2" class="logo-icon"></i>
-                <h2>EstateCRM</h2>
+                <h2>RealEstateCRM</h2>
             </div>
             <nav class="sidebar-nav">
                 <a href="#dashboard" class="nav-item active" data-route="dashboard">
                     <i data-lucide="layout-dashboard"></i> Dashboard
                 </a>
                 <a href="#deals" class="nav-item" data-route="deals">
-                    <i data-lucide="briefcase"></i> Deals
+                    <i data-lucide="briefcase"></i> Deals Hub
                 </a>
-                <a href="#clients" class="nav-item" data-route="clients">
-                    <i data-lucide="users"></i> Clients
+                <a href="#portfolio" class="nav-item" data-route="portfolio">
+                    <i data-lucide="shopping-bag"></i> Portfolio
                 </a>
-                <a href="#properties" class="nav-item" data-route="properties">
-                    <i data-lucide="home"></i> Properties
+                <a href="#performance" class="nav-item" data-route="performance">
+                    <i data-lucide="bar-chart-2"></i> Team Performance
                 </a>
-                <a href="#listings" class="nav-item" data-route="listings">
-                    <i data-lucide="list"></i> Listings
-                </a>
-                <a href="#agents" class="nav-item" data-route="agents">
-                    <i data-lucide="user-square-2"></i> Agents
-                </a>
-                <a href="#pipeline" class="nav-item" data-route="pipeline">
-                    <i data-lucide="git-branch"></i> Pipeline
-                </a>
-                <a href="#follow-ups" class="nav-item" data-route="follow-ups">
-                    <i data-lucide="bell"></i> Follow Ups
-                </a>
-                <a href="#risk-center" class="nav-item" data-route="risk-center">
-                    <i data-lucide="alert-triangle"></i> Risk Center
-                </a>
-                <a href="#analytics" class="nav-item" data-route="analytics">
-                    <i data-lucide="pie-chart"></i> Analytics
-                </a>
-                <a href="#campaigns" class="nav-item" data-route="campaigns">
-                    <i data-lucide="megaphone"></i> Campaigns
+                <a href="#marketing" class="nav-item" data-route="marketing">
+                    <i data-lucide="megaphone"></i> Marketing
                 </a>
             </nav>
             <div class="sidebar-footer">
                 <div class="user-profile">
-                    <div class="avatar">A</div>
+                    <div class="avatar" id="user-avatar"></div>
                     <div class="user-info">
-                        <span class="name">Admin User</span>
-                        <span class="role">Administrator</span>
+                        <span class="name" id="user-name"></span>
+                        <span class="role" id="user-role"></span>
                     </div>
                 </div>
             </div>
@@ -97,9 +81,27 @@
     </div>
 
     <!-- Scripts -->
-    <script src="js/api.js?v=5"></script>
-    <script src="js/components.js?v=5"></script>
-    <script src="js/views.js?v=5"></script>
-    <script src="js/app.js?v=5"></script>
+    <!-- Core Services -->
+    <script src="src/services/api.js"></script>
+
+    <!-- UI Components -->
+    <script src="src/components/ui.js"></script>
+
+    <!-- Features -->
+    <script src="src/features/tabs.js"></script>
+    <script src="src/features/dataTable.js"></script>
+    <script src="src/features/dashboard/dashboard.js"></script>
+    <script src="src/features/dashboard/charts.js"></script>
+    <script src="src/features/deals/dealsHub.js"></script>
+    <script src="src/features/portfolio/portfolio.js"></script>
+    <script src="src/features/performance/performance.js"></script>
+    <script src="src/features/marketing/marketing.js"></script>
+
+    <!-- Router -->
+    <script src="src/router.js"></script>
+
+    <!-- App Initialization -->
+    <script src="js/app-init.js"></script>
 </body>
+
 </html>

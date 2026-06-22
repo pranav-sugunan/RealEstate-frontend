@@ -1,8 +1,28 @@
 // app.js
 
+// Fetch and render the user profile in the sidebar from the backend
+async function loadUserProfile() {
+    try {
+        const res = await window.api.fetch('/users/profile');
+        const profile = res.data || {};
+        const avatarEl = document.getElementById('user-avatar');
+        const nameEl   = document.getElementById('user-name');
+        const roleEl   = document.getElementById('user-role');
+        if (avatarEl) avatarEl.textContent = profile.avatar || '?';
+        if (nameEl)   nameEl.textContent   = profile.name   || 'User';
+        if (roleEl)   roleEl.textContent   = profile.role   || 'Member';
+    } catch (err) {
+        console.error('Failed to load user profile:', err);
+        // Silent fail — leave elements empty rather than crashing the app
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     // Initialize Lucide icons
     lucide.createIcons();
+
+    // Load user profile from backend API into sidebar
+    loadUserProfile();
 
     // Elements
     const appContent = document.getElementById('app-content');
