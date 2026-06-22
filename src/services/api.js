@@ -37,11 +37,11 @@ class ApiService {
     }
 
     static async getDeals(page = 1, pageSize = 10) {
-        return this.fetch(`/deals?page=${page}&page_size=${pageSize}`);
+        return this.fetch(`/deals/?page=${page}&page_size=${pageSize}`);
     }
 
     static async getPipeline(page = 1, pageSize = 20) {
-        return this.fetch(`/pipeline?page=${page}&page_size=${pageSize}`);
+        return this.fetch(`/pipeline/?page=${page}&page_size=${pageSize}`);
     }
 
     static async getPipelineForecast() {
@@ -53,19 +53,19 @@ class ApiService {
     }
 
     static async getClients(page = 1, pageSize = 20) {
-        return this.fetch(`/clients?page=${page}&page_size=${pageSize}`);
+        return this.fetch(`/clients/?page=${page}&page_size=${pageSize}`);
     }
 
     static async getProperties(page = 1, pageSize = 20) {
-        return this.fetch(`/properties?page=${page}&page_size=${pageSize}`);
+        return this.fetch(`/properties/?page=${page}&page_size=${pageSize}`);
     }
 
     static async getListings(page = 1, pageSize = 20) {
-        return this.fetch(`/listings?page=${page}&page_size=${pageSize}`);
+        return this.fetch(`/listings/?page=${page}&page_size=${pageSize}`);
     }
 
     static async getAgents(page = 1, pageSize = 20) {
-        return this.fetch(`/agents?page=${page}&page_size=${pageSize}`);
+        return this.fetch(`/agents/?page=${page}&page_size=${pageSize}`);
     }
 
     static async getAnalytics(page = 1, pageSize = 20) {

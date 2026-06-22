@@ -1,9 +1,9 @@
 class TeamPerformance {
     static async renderAgentsList(page = 1) {
         return DataTableManager.renderList(
-            '/agents',
-            ['Name', 'City', 'Tier', 'Target GCI', 'Status'],
-            ['full_name', 'city', 'performance_tier', 'target_annual_gci_inr', 'agent_status'],
+            '/agents/',
+            ['Name', 'City', 'Tier', 'Target GCI'],
+            ['full_name', 'city', 'performance_tier', 'target_annual_gci_inr'],
             page,
             20,
             'performance'
@@ -13,7 +13,7 @@ class TeamPerformance {
     static async renderAnalyticsList(page = 1) {
         return DataTableManager.renderList(
             '/analytics/leaderboard',
-            ['Agent', 'Name', 'Deals Closed', 'Gross GCI', 'Target Attainment %'],
+            ['Agent ID', 'Name', 'Deals Closed', 'Gross GCI', 'Target %'],
             ['agent_id', 'agent_name', 'total_deals_closed', 'total_gross_gci', 'target_attainment_pct'],
             page,
             20,
@@ -24,12 +24,6 @@ class TeamPerformance {
     static async renderRankings(page = 1) {
         const response = await ApiService.getAnalytics(page, 20);
         let items = response.items || response.data || [];
-
-        const tabs = [
-            { id: 'agents', label: 'Agents', icon: 'user-square-2' },
-            { id: 'analytics', label: 'Analytics', icon: 'pie-chart' },
-            { id: 'rankings', label: 'Rankings', icon: 'trophy' }
-        ];
 
         const rankings = {
             topPerformers: items.slice(0, 5),
@@ -63,12 +57,6 @@ class TeamPerformance {
     }
 
     static renderRankingTable(title, data, columns) {
-        const rows = data.map((item, idx) =>
-            `<tr><td style="font-weight: 600; color: var(--primary);">#${idx + 1}</td>${columns.map(col =>
-                `<td>${item[col] ? (col.includes('gci') ? UIComponents.formatCurrency(item[col]) : item[col]) : '-'}</td>`
-            ).join('')}</tr>`
-        );
-
         const headers = ['Rank', ...columns.map(col => col.replace(/_/g, ' ').toUpperCase())];
         return UIComponents.createCard(title, UIComponents.createDataTable(headers, data.map((item, idx) =>
             [idx + 1, ...columns.map(col => {

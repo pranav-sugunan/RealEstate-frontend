@@ -1,9 +1,9 @@
 class Portfolio {
     static async renderClientsList(page = 1) {
         return DataTableManager.renderList(
-            '/clients',
-            ['Name', 'Contact', 'City', 'Budget', 'Type', 'Engagement'],
-            ['full_name', 'contact_email', 'city', 'budget_max_inr', 'client_type', 'engagement_status'],
+            '/clients/',
+            ['Name', 'Email', 'City', 'Budget (Max)', 'Type'],
+            ['full_name', 'email', 'city', 'budget_max_inr', 'client_type'],
             page,
             20,
             'portfolio'
@@ -12,7 +12,7 @@ class Portfolio {
 
     static async renderPropertiesList(page = 1) {
         return DataTableManager.renderList(
-            '/properties',
+            '/properties/',
             ['Name', 'Type', 'City', 'Price', 'Status'],
             ['property_name', 'property_type', 'city', 'asking_price_inr', 'property_status'],
             page,
@@ -23,9 +23,9 @@ class Portfolio {
 
     static async renderInventoryList(page = 1) {
         return DataTableManager.renderList(
-            '/listings',
-            ['Property', 'Agent', 'Status', 'Days on Market', 'Price', 'Offers'],
-            ['property_id', 'agent_id', 'listing_status', 'days_on_market', 'current_list_price_inr', 'offer_count'],
+            '/listings/',
+            ['Property ID', 'Agent', 'Status', 'Days on Market', 'Price', 'Offers'],
+            ['property_id', 'agent_id', 'listing_status', 'days_on_market', 'current_list_price_inr', 'number_of_offers'],
             page,
             20,
             'portfolio'

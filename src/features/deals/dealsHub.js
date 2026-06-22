@@ -1,9 +1,9 @@
 class DealsHub {
     static async renderActiveDealsList(page = 1) {
         return DataTableManager.renderList(
-            '/deals',
-            ['ID', 'Client', 'Property', 'Stage', 'Value', 'Expected Close', 'Actions'],
-            ['deal_id', 'client_name', 'property_name', 'current_stage', 'deal_value_inr', 'expected_close_date'],
+            '/deals/',
+            ['ID', 'Client ID', 'Agent', 'Stage', 'Value', 'Probability %', 'Expected Close'],
+            ['deal_id', 'client_id', 'agent_id', 'current_stage', 'deal_value_inr', 'close_probability_pct', 'expected_close_date'],
             page,
             10,
             'deals'
@@ -12,9 +12,9 @@ class DealsHub {
 
     static async renderPipelineList(page = 1) {
         const result = await DataTableManager.renderList(
-            '/pipeline',
-            ['Deal', 'Agent', 'Probability %', 'Weighted Revenue', 'Expected Close'],
-            ['deal_id', 'agent_id', 'close_probability_pct', 'weighted_gci_inr', 'expected_close_date'],
+            '/pipeline/',
+            ['Deal', 'Agent', 'Probability %', 'Status', 'Expected Close'],
+            ['deal_id', 'agent_id', 'close_probability_pct', 'pipeline_status', 'expected_close_date'],
             page,
             20,
             'deals'
@@ -25,7 +25,7 @@ class DealsHub {
     static async renderRiskList(page = 1) {
         return DataTableManager.renderList(
             '/deals/risks',
-            ['Deal', 'Client', 'Risk Level', 'Days Inactive', 'Status'],
+            ['Deal', 'Client', 'Urgency', 'Days Inactive', 'Status'],
             ['deal_id', 'client_id', 'urgency_level', 'days_inactive', 'deal_status'],
             page,
             20,
@@ -36,8 +36,8 @@ class DealsHub {
     static async renderFollowUpsList(page = 1) {
         return DataTableManager.renderList(
             '/deals/follow-ups',
-            ['Deal', 'Client', 'Last Activity', 'Days Inactive', 'Urgency'],
-            ['deal_id', 'client_id', 'last_activity_date', 'days_inactive', 'urgency_level'],
+            ['Deal', 'Client', 'Days Inactive', 'Urgency', 'Status'],
+            ['deal_id', 'client_id', 'days_inactive', 'urgency_level', 'deal_status'],
             page,
             20,
             'deals'
