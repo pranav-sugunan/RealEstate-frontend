@@ -13,8 +13,8 @@ class DealsHub {
     static async renderPipelineList(page = 1) {
         const result = await DataTableManager.renderList(
             '/pipeline/',
-            ['Deal', 'Agent', 'Probability %', 'Status', 'Expected Close'],
-            ['deal_id', 'agent_id', 'close_probability_pct', 'pipeline_status', 'expected_close_date'],
+            ['Deal', 'Agent', 'Probability %', 'Stage', 'Expected Close'],
+            ['deal_id', 'agent_id', 'close_probability_pct', 'current_stage', 'expected_close_date'],
             page,
             20,
             'deals'
