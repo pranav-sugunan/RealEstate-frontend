@@ -66,6 +66,10 @@ window.showDealDetailsModal = (dealId) => {
 };
 
 window.renderDashboard = async () => {
+    const authority = AuthService.getStoredAuthority();
+    const isLeadership = authority === 'Leadership';
+    const isManager = authority === 'Team Manager';
+
     const [dashboardRes, followUpsRes, financialRes] = await Promise.all([
         ApiService.getDashboard(),
         ApiService.getFollowUps(),
@@ -133,8 +137,8 @@ window.renderDashboard = async () => {
 
     const html = `
         <div class="kpi-grid">
-            ${UIComponents.createKPICard('Active Deals', active_deals, 'briefcase', activeDealsTrendStr, activeDealsTrendClass)}
-            ${UIComponents.createKPICard('Pipeline Value', UIComponents.formatCurrency(total_pipeline_value), 'coins', pipelineTrendStr, pipelineTrendClass)}
+            ${UIComponents.createKPICard(isLeadership ? 'Company Active Deals' : (isManager ? 'Team Active Deals' : 'My Active Deals'), active_deals, 'briefcase', activeDealsTrendStr, activeDealsTrendClass)}
+            ${UIComponents.createKPICard(isLeadership ? 'Company Pipeline' : (isManager ? 'Team Pipeline' : 'My Pipeline Value'), UIComponents.formatCurrency(total_pipeline_value), 'coins', pipelineTrendStr, pipelineTrendClass)}
             ${UIComponents.createKPICard('Follow Ups Due', follow_ups_due, 'calendar-check')}
             ${UIComponents.createKPICard('High Risk Deals', high_risk_deals, 'alert-triangle')}
         </div>

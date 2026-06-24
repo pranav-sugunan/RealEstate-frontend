@@ -109,8 +109,23 @@ class UIComponents {
 
         const prevDisabled = currentPage <= 1 ? 'disabled' : '';
         const nextDisabled = currentPage >= totalPages ? 'disabled' : '';
-        const prevHash = currentPage > 1 ? `#${routeId}?page=${currentPage - 1}` : `#${routeId}`;
-        const nextHash = `#${routeId}?page=${currentPage + 1}`;
+        
+        // Preserve existing query params (like tab)
+        const hashParts = window.location.hash.split('?');
+        const params = new URLSearchParams(hashParts[1] || '');
+        
+        // Generate prevHash
+        if (currentPage > 1) {
+            params.set('page', currentPage - 1);
+        } else {
+            params.delete('page');
+        }
+        const prevParamsStr = params.toString();
+        const prevHash = `#${routeId}${prevParamsStr ? '?' + prevParamsStr : ''}`;
+        
+        // Generate nextHash
+        params.set('page', currentPage + 1);
+        const nextHash = `#${routeId}?${params.toString()}`;
 
         return `
             <div class="pagination" style="display:flex; justify-content:center; gap:var(--spacing-sm); margin-top:var(--spacing-md);">

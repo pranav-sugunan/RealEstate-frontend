@@ -67,11 +67,19 @@ class TeamPerformance {
     }
 
     static async render(tabId = 'agents', page = 1) {
-        const tabs = [
+        const allTabs = [
             { id: 'agents', label: 'Agents', icon: 'user-square-2' },
             { id: 'analytics', label: 'Analytics', icon: 'pie-chart' },
             { id: 'rankings', label: 'Rankings', icon: 'trophy' }
         ];
+
+        const permissions = AuthService.getStoredPermissions();
+        const modulePerm = permissions?.modules?.find(m => m.name === 'Team Performance');
+        const allowedTabs = modulePerm?.sub_modules || [];
+        const tabs = allTabs.filter(t => allowedTabs.includes(t.label));
+        
+        if (tabs.length === 0) return '<div class="p-8 text-center text-muted">No access</div>';
+        if (!tabs.find(t => t.id === tabId)) tabId = tabs[0].id;
 
         const tabNav = UIComponents.createTabNavigation(tabs, tabId, 'performance');
 

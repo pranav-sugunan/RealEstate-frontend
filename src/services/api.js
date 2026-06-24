@@ -4,13 +4,30 @@ const API_BASE_URL = 'http://localhost:8000/api/v1';
 class ApiService {
     static async fetch(endpoint, options = {}) {
         try {
+            // Inject Bearer token if available
+            const token = localStorage.getItem('crm_auth_token');
+            const headers = {
+                'Content-Type': 'application/json',
+                ...options.headers,
+            };
+            if (token) {
+                headers['Authorization'] = `Bearer ${token}`;
+            }
+
             const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-                headers: {
-                    'Content-Type': 'application/json',
-                    ...options.headers
-                },
-                ...options
+                headers,
+                ...options,
             });
+
+            // Auto-redirect on 401 Unauthorized
+            if (response.status === 401) {
+                localStorage.removeItem('crm_auth_token');
+                localStorage.removeItem('crm_auth_user');
+                localStorage.removeItem('crm_auth_permissions');
+                localStorage.removeItem('crm_auth_authority');
+                window.location.href = 'login.html';
+                return { success: false, data: {}, items: [], total: 0 };
+            }
 
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);

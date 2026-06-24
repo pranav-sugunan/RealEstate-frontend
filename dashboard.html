@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate CRM</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css?v=8">
+</head>
+
+<body>
+    <!-- Auth Guard — must be first script, redirects to login if no valid token -->
+    <script src="src/services/authGuard.js?v=8"></script>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="widget-header"><i data-lucide="building-2" class="logo-icon"></i>
+                <h2>RealEstateCRM</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-route="dashboard" data-module="Dashboard">
+                    <i data-lucide="layout-dashboard"></i> Dashboard
+                </a>
+                <a href="#deals" class="nav-item" data-route="deals" data-module="Deals Hub">
+                    <i data-lucide="briefcase"></i> Deals Hub
+                </a>
+                <a href="#portfolio" class="nav-item" data-route="portfolio" data-module="Portfolio">
+                    <i data-lucide="shopping-bag"></i> Portfolio
+                </a>
+                <a href="#performance" class="nav-item" data-route="performance" data-module="Team Performance">
+                    <i data-lucide="bar-chart-2"></i> Team Performance
+                </a>
+                <a href="#marketing" class="nav-item" data-route="marketing" data-module="Marketing">
+                    <i data-lucide="megaphone"></i> Marketing
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar" id="user-avatar"></div>
+                    <div class="user-info">
+                        <span class="name" id="user-name"></span>
+                        <span class="role" id="user-role"></span>
+                    </div>
+                </div>
+                <button class="logout-btn" id="btn-logout" title="Logout">
+                    <i data-lucide="log-out"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-wrapper">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="search-bar">
+                        <i data-lucide="search"></i>
+                        <input type="text" placeholder="Search globally...">
+                    </div>
+                    <button class="icon-btn">
+                        <i data-lucide="bell"></i>
+                    </button>
+                    <!-- Profile Dropdown -->
+                    <div class="profile-dropdown-wrap" id="profile-dropdown-wrap">
+                        <button class="profile-trigger" id="profile-trigger">
+                            <div class="profile-trigger-avatar" id="header-avatar"></div>
+                            <i data-lucide="chevron-down" class="profile-chevron"></i>
+                        </button>
+                        <div class="profile-dropdown" id="profile-dropdown">
+                            <div class="profile-dropdown-header">
+                                <div class="profile-dropdown-avatar" id="dropdown-avatar"></div>
+                                <div class="profile-dropdown-info">
+                                    <span class="profile-dropdown-name" id="dropdown-name"></span>
+                                    <span class="profile-dropdown-role" id="dropdown-role"></span>
+                                </div>
+                            </div>
+                            <div class="profile-dropdown-divider"></div>
+                            <button class="profile-dropdown-item" id="dropdown-logout">
+                                <i data-lucide="log-out"></i>
+                                Sign Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic View Container -->
+            <main id="app-content" class="content-area">
+                <!-- Content injected via JS -->
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Auth Service -->
+    <script src="src/services/authService.js?v=8"></script>
+
+    <!-- Core Services -->
+    <script src="src/services/api.js?v=8"></script>
+
+    <!-- UI Components -->
+    <script src="src/components/ui.js?v=8"></script>
+
+    <!-- Features -->
+    <script src="src/features/tabs.js?v=8"></script>
+    <script src="src/features/dataTable.js?v=8"></script>
+    <script src="src/features/dashboard/dashboard.js?v=8"></script>
+    <script src="src/features/dashboard/charts.js?v=8"></script>
+    <script src="src/features/deals/dealsHub.js?v=8"></script>
+    <script src="src/features/portfolio/portfolio.js?v=8"></script>
+    <script src="src/features/performance/performance.js?v=8"></script>
+    <script src="src/features/marketing/marketing.js?v=8"></script>
+
+    <!-- Router -->
+    <script src="src/router.js?v=8"></script>
+
+    <!-- App Initialization -->
+    <script src="js/app-init.js?v=8"></script>
+</body>
+
+</html>

@@ -45,12 +45,20 @@ class DealsHub {
     }
 
     static async render(tabId = 'active', page = 1) {
-        const tabs = [
+        const allTabs = [
             { id: 'active', label: 'Active Deals', icon: 'list' },
             { id: 'pipeline', label: 'Pipeline', icon: 'git-branch' },
             { id: 'risk', label: 'Risk', icon: 'alert-triangle' },
             { id: 'followups', label: 'Follow Ups', icon: 'bell' }
         ];
+
+        const permissions = AuthService.getStoredPermissions();
+        const modulePerm = permissions?.modules?.find(m => m.name === 'Deals Hub');
+        const allowedTabs = modulePerm?.sub_modules || [];
+        const tabs = allTabs.filter(t => allowedTabs.includes(t.label));
+        
+        if (tabs.length === 0) return '<div class="p-8 text-center text-muted">No access</div>';
+        if (!tabs.find(t => t.id === tabId)) tabId = tabs[0].id;
 
         const tabNav = UIComponents.createTabNavigation(tabs, tabId, 'deals');
 

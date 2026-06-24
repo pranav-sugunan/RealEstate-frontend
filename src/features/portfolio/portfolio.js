@@ -33,11 +33,19 @@ class Portfolio {
     }
 
     static async render(tabId = 'clients', page = 1) {
-        const tabs = [
+        const allTabs = [
             { id: 'clients', label: 'Clients', icon: 'users' },
             { id: 'properties', label: 'Properties', icon: 'home' },
             { id: 'inventory', label: 'Inventory', icon: 'list' }
         ];
+
+        const permissions = AuthService.getStoredPermissions();
+        const modulePerm = permissions?.modules?.find(m => m.name === 'Portfolio');
+        const allowedTabs = modulePerm?.sub_modules || [];
+        const tabs = allTabs.filter(t => allowedTabs.includes(t.label));
+        
+        if (tabs.length === 0) return '<div class="p-8 text-center text-muted">No access</div>';
+        if (!tabs.find(t => t.id === tabId)) tabId = tabs[0].id;
 
         const tabNav = UIComponents.createTabNavigation(tabs, tabId, 'portfolio');
 

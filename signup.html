@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account — RealEstateCRM</title>
+    <meta name="description" content="Register as a new agent on RealEstateCRM. Join the team and start managing real estate deals.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-light: rgba(79, 70, 229, 0.12);
+            --bg-card: rgba(255, 255, 255, 0.92);
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --danger: #ef4444;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --shadow-xl: 0 20px 60px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #312e81 100%);
+            -webkit-font-smoothing: antialiased;
+            position: relative;
+            overflow-y: auto;
+            padding: 2rem 0;
+        }
+
+        /* Animated background shapes */
+        .bg-shapes {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .bg-shapes .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.07;
+            animation: floatShape 20s ease-in-out infinite;
+        }
+        .bg-shapes .shape:nth-child(1) {
+            width: 600px; height: 600px;
+            background: var(--primary);
+            top: -150px; left: -100px;
+            animation-delay: 0s;
+        }
+        .bg-shapes .shape:nth-child(2) {
+            width: 400px; height: 400px;
+            background: #818cf8;
+            bottom: -100px; right: -80px;
+            animation-delay: -7s;
+            animation-duration: 25s;
+        }
+        .bg-shapes .shape:nth-child(3) {
+            width: 250px; height: 250px;
+            background: #6366f1;
+            top: 50%; left: 50%;
+            animation-delay: -14s;
+            animation-duration: 30s;
+        }
+        @keyframes floatShape {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -40px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        /* Signup Card */
+        .signup-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 560px;
+            padding: 1.5rem;
+        }
+
+        .signup-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 2.5rem 2rem;
+            animation: cardEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes cardEnter {
+            from { opacity: 0; transform: translateY(24px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Logo */
+        .logo-section {
+            text-align: center;
+            margin-bottom: 1.75rem;
+        }
+        .logo-icon-wrap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px; height: 56px;
+            background: linear-gradient(135deg, var(--primary), #818cf8);
+            border-radius: var(--radius-lg);
+            margin-bottom: 0.75rem;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+        }
+        .logo-icon-wrap svg { color: white; width: 28px; height: 28px; }
+        .logo-section h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.03em;
+        }
+        .logo-section p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        /* Step indicator */
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.3rem 0.8rem;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 9999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+        .step-badge i { width: 14px; height: 14px; }
+
+        /* Form Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .form-grid .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group {
+            margin-bottom: 0;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.35rem;
+            letter-spacing: 0.01em;
+        }
+        .input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .input-wrap .input-icon {
+            position: absolute;
+            left: 12px;
+            color: var(--text-muted);
+            width: 16px; height: 16px;
+            pointer-events: none;
+            transition: color 0.2s;
+        }
+        .input-wrap input,
+        .input-wrap select {
+            width: 100%;
+            padding: 0.65rem 0.9rem 0.65rem 2.5rem;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            background: #fff;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .input-wrap select {
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+            padding-right: 2.5rem;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+        }
+        .input-wrap input:focus,
+        .input-wrap select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+        .input-wrap input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Error message */
+        .error-message {
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: var(--radius-md);
+            color: var(--danger);
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            animation: shakeIn 0.4s ease;
+        }
+        .error-message.visible { display: flex; }
+        .error-message i { width: 16px; height: 16px; flex-shrink: 0; }
+        @keyframes shakeIn {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+
+        /* Submit Button */
+        .btn-signup {
+            width: 100%;
+            padding: 0.8rem 1.5rem;
+            margin-top: 1.25rem;
+            background: linear-gradient(135deg, var(--primary), #6366f1);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+        }
+        .btn-signup:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.45);
+        }
+        .btn-signup:active:not(:disabled) { transform: translateY(0); }
+        .btn-signup:disabled { opacity: 0.7; cursor: not-allowed; }
+
+        /* Spinner */
+        .spinner {
+            display: none;
+            width: 18px; height: 18px;
+            border: 2.5px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+        .btn-signup.loading .spinner { display: block; }
+        .btn-signup.loading .btn-text { display: none; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Footer */
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .auth-footer a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .auth-footer a:hover {
+            color: var(--primary-hover);
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 560px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .signup-card { padding: 2rem 1.25rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="bg-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <div class="signup-container">
+        <div class="signup-card">
+            <!-- Logo -->
+            <div class="logo-section">
+                <div class="logo-icon-wrap">
+                    <i data-lucide="building-2"></i>
+                </div>
+                <h1>RealEstateCRM</h1>
+                <p>Create your agent account</p>
+            </div>
+
+            <!-- Step Badge -->
+            <div style="text-align: center;">
+                <div class="step-badge">
+                    <i data-lucide="user-plus"></i>
+                    Agent Onboarding
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div class="error-message" id="error-message">
+                <i data-lucide="alert-circle"></i>
+                <span id="error-text"></span>
+            </div>
+
+            <!-- Signup Form -->
+            <form id="signup-form" autocomplete="off">
+                <div class="form-grid">
+                    <!-- Agent Id -->
+                    <div class="form-group">
+                        <label for="agent_id">Agent ID</label>
+                        <div class="input-wrap">
+                            <input type="text" id="agent_id" name="agent_id" placeholder="e.g. AGT-051" required>
+                            <i data-lucide="hash" class="input-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <label for="full_name">Full Name</label>
+                        <div class="input-wrap">
+                            <input type="text" id="full_name" name="full_name" placeholder="Enter full name" required>
+                            <i data-lucide="user" class="input-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <div class="input-wrap">
+                            <input type="email" id="email" name="email" placeholder="agent@company.com" required>
+                            <i data-lucide="mail" class="input-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <div class="input-wrap">
+                            <input type="tel" id="phone" name="phone" placeholder="+91 9876543210" required>
+                            <i data-lucide="phone" class="input-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- City -->
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <div class="input-wrap">
+                            <input type="text" id="city" name="city" placeholder="Mumbai" required>
+                            <i data-lucide="map-pin" class="input-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- Designation (Dropdown) -->
+                    <div class="form-group">
+                        <label for="designation">Designation</label>
+                        <div class="input-wrap">
+                            <select id="designation" name="designation" required>
+                                <option value="" disabled selected>Select designation</option>
+                                <option value="Senior Broker">Senior Broker</option>
+                                <option value="Lead Broker">Lead Broker</option>
+                                <option value="Senior Sales Manager">Senior Sales Manager</option>
+                                <option value="Business Development Manager">Business Development Manager</option>
+                                <option value="Associate Broker">Associate Broker</option>
+                                <option value="Property Advisor">Property Advisor</option>
+                                <option value="Real Estate Consultant">Real Estate Consultant</option>
+                            </select>
+                            <i data-lucide="briefcase" class="input-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- Specialisation -->
+                    <div class="form-group">
+                        <label for="specialisation">Specialisation</label>
+                        <div class="input-wrap">
+                            <input type="text" id="specialisation" name="specialisation" placeholder="Residential, Commercial..." required>
+                            <i data-lucide="target" class="input-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- Years Experience -->
+                    <div class="form-group">
+                        <label for="years_experience">Years Experience</label>
+                        <div class="input-wrap">
+                            <input type="number" id="years_experience" name="years_experience" placeholder="0" min="0" max="50" required>
+                            <i data-lucide="clock" class="input-icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-signup" id="btn-signup">
+                    <span class="btn-text">Create Account</span>
+                    <div class="spinner"></div>
+                </button>
+            </form>
+
+            <!-- Footer -->
+            <div class="auth-footer">
+                Already have an account? <a href="index.html">Back to Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        const form = document.getElementById('signup-form');
+        const btn = document.getElementById('btn-signup');
+        const errorEl = document.getElementById('error-message');
+        const errorText = document.getElementById('error-text');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorEl.classList.remove('visible');
+
+            // Gather fields
+            const payload = {
+                agent_id: document.getElementById('agent_id').value.trim(),
+                full_name: document.getElementById('full_name').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                city: document.getElementById('city').value.trim(),
+                designation: document.getElementById('designation').value,
+                specialisation: document.getElementById('specialisation').value.trim(),
+                years_experience: parseInt(document.getElementById('years_experience').value, 10) || 0,
+            };
+
+            // Validate
+            for (const [key, value] of Object.entries(payload)) {
+                if (key === 'years_experience') continue;
+                if (!value) {
+                    errorText.textContent = `Please fill in ${key.replace(/_/g, ' ')}.`;
+                    errorEl.classList.add('visible');
+                    return;
+                }
+            }
+
+            // Email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(payload.email)) {
+                errorText.textContent = 'Please enter a valid email address.';
+                errorEl.classList.add('visible');
+                return;
+            }
+
+            // Loading state
+            btn.classList.add('loading');
+            btn.disabled = true;
+
+            try {
+                const response = await fetch('http://localhost:8000/api/v1/auth/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                });
+
+                if (!response.ok) {
+                    const error = await response.json().catch(() => ({}));
+                    throw new Error(error.detail || 'Signup failed. Please try again.');
+                }
+
+                // Success — redirect to login with success message
+                window.location.href = 'index.html?signup=success';
+
+            } catch (err) {
+                errorText.textContent = err.message;
+                errorEl.classList.add('visible');
+                btn.classList.remove('loading');
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>
