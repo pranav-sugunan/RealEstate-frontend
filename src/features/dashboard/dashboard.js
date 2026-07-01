@@ -67,8 +67,8 @@ window.showDealDetailsModal = (dealId) => {
 
 window.renderDashboard = async () => {
     const authority = AuthService.getStoredAuthority();
-    const isLeadership = authority === 'Leadership';
-    const isManager = authority === 'Team Manager';
+    const isLeadership = authority === 'Manager';
+    const isManager = false;
 
     const [dashboardRes, followUpsRes, financialRes] = await Promise.all([
         ApiService.getDashboard(),
