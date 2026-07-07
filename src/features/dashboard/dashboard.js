@@ -65,15 +65,171 @@ window.showDealDetailsModal = (dealId) => {
     modal.style.display = 'flex';
 };
 
+/**
+ * Format a date string (YYYY-MM-DD or ISO) into "Jul 29, 2025" display format.
+ * @param {string} dateStr
+ * @returns {string}
+ */
+const _formatAiDate = (dateStr) => {
+    if (!dateStr) return 'N/A';
+    const d = new Date(dateStr.split(' ')[0]); // handle "2025-07-29 10:30:00" form
+    if (isNaN(d.getTime())) return dateStr;
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+};
+
+/**
+ * Resolve the CSS modifier class for a sentiment value.
+ * @param {string} sentiment
+ * @returns {'positive'|'negative'|'neutral'}
+ */
+const _sentimentClass = (sentiment) => {
+    const s = (sentiment || '').toLowerCase();
+    if (s === 'positive') return 'positive';
+    if (s === 'negative') return 'negative';
+    return 'neutral';
+};
+
+/** Module-level store — populated once per dashboard load, reused by filter. */
+let _aiSuggestionsCache = [];
+
+/**
+ * Render a single AI suggestion card to an HTML string.
+ * @param {object} s - Suggestion object from the API.
+ * @returns {string}
+ */
+const _buildSuggestionCardHTML = (s) => {
+    const sentClass   = _sentimentClass(s.sentiment);
+    const sentLabel   = s.sentiment  || 'Neutral';
+    const topicLabel  = s.topic      || 'General';
+    const dateLabel   = _formatAiDate(s.call_date);
+
+    return `
+    <div class="ai-suggestion-card">
+        <!-- Header: Agent → Client | Date -->
+        <div class="ais-card-header">
+            <div class="ais-participants">
+                <span>${s.agent_name || 'Agent'}</span>
+                <span class="ais-arrow">→</span>
+                <span>${s.client_name || 'Client'}</span>
+            </div>
+            <div class="ais-date">
+                <i data-lucide="calendar"></i>
+                <span>${dateLabel}</span>
+            </div>
+        </div>
+
+        <!-- Topic + Sentiment row -->
+        <div class="ais-meta-row">
+            <span class="ais-topic">Topic: ${topicLabel}</span>
+            <span class="ais-divider">|</span>
+            <span class="ais-sentiment">
+                <span class="ais-sentiment-dot ${sentClass}"></span>
+                ${sentLabel}
+            </span>
+        </div>
+
+        <hr class="ais-rule">
+
+        <!-- Summary -->
+        <div class="ais-block">
+            <div class="ais-block-label">
+                <i data-lucide="file-text"></i>
+                <span>📝 Summary</span>
+            </div>
+            <p class="ais-block-text">${s.summary || '—'}</p>
+        </div>
+
+        <!-- Suggestion -->
+        <div class="ais-block">
+            <div class="ais-block-label suggestion-label">
+                <i data-lucide="lightbulb"></i>
+                <span>💡 Suggestion</span>
+            </div>
+            <p class="ais-block-text">${s.suggestion || '—'}</p>
+        </div>
+    </div>`;
+};
+
+/**
+ * Filter and re-render the suggestions grid by the selected agent name.
+ * Called by the filter <select> onchange handler.
+ * Exposed globally so inline HTML onchange can reach it.
+ */
+window.filterAISuggestions = () => {
+    const select = document.getElementById('ais-agent-filter');
+    const grid   = document.getElementById('ais-cards-grid');
+    if (!select || !grid) return;
+
+    const selected = select.value; // '' = All Agents
+    const filtered = selected
+        ? _aiSuggestionsCache.filter(s => s.agent_name === selected)
+        : _aiSuggestionsCache;
+
+    grid.innerHTML = filtered.length
+        ? filtered.map(_buildSuggestionCardHTML).join('')
+        : `<div class="ai-suggestions-empty">No suggestions found for ${selected}.</div>`;
+
+    // Re-init Lucide icons inside the freshly-rendered grid
+    if (window.lucide) window.lucide.createIcons();
+
+    // Update count badge
+    const badge = document.getElementById('ais-count-badge');
+    if (badge) badge.textContent = filtered.length;
+};
+
+/**
+ * Initial render of the AI Suggestions section.
+ * Populates the module-level cache, builds the filter bar, and renders all cards.
+ * @param {object} aiRes - Raw API response from ApiService.getAISuggestions()
+ * @returns {string} Full HTML for the inner contents of the AI card section.
+ */
+const renderAISuggestionCards = (aiRes) => {
+    _aiSuggestionsCache = (aiRes && (aiRes.data || aiRes.items)) || [];
+
+    if (!_aiSuggestionsCache.length) {
+        return `<div class="ai-suggestions-empty">No call transcripts or AI suggestions available today.</div>`;
+    }
+
+    // Derive unique agent names (preserving insertion order)
+    const agentNames = [...new Set(_aiSuggestionsCache.map(s => s.agent_name).filter(Boolean))];
+
+    const filterBar = `
+    <div class="ais-filter-bar">
+        <div class="ais-filter-left">
+            <i data-lucide="users" class="ais-filter-icon"></i>
+            <span class="ais-filter-label">Filter by Agent</span>
+        </div>
+        <div class="ais-filter-right">
+            <div class="ais-select-wrap">
+                <i data-lucide="chevron-down" class="ais-select-chevron"></i>
+                <select id="ais-agent-filter" class="ais-agent-select" onchange="filterAISuggestions()">
+                    <option value="">All Agents (${agentNames.length})</option>
+                    ${agentNames.map(name => `<option value="${name}">${name}</option>`).join('')}
+                </select>
+            </div>
+            <span class="ais-count-pill">
+                <span id="ais-count-badge">${_aiSuggestionsCache.length}</span> conversations
+            </span>
+        </div>
+    </div>`;
+
+    const cards = _aiSuggestionsCache.map(_buildSuggestionCardHTML).join('');
+
+    return `${filterBar}<div id="ais-cards-grid" class="ai-suggestions-grid">${cards}</div>`;
+};
+
 window.renderDashboard = async () => {
     const authority = AuthService.getStoredAuthority();
     const isLeadership = authority === 'Manager';
     const isManager = false;
 
-    const [dashboardRes, followUpsRes, financialRes] = await Promise.all([
+    // AI suggestions are restricted to brokerage heads (Manager authority) only.
+    // Agents never trigger the API call — null is resolved immediately.
+    const [dashboardRes, followUpsRes, financialRes, aiRes] = await Promise.all([
         ApiService.getDashboard(),
         ApiService.getFollowUps(),
-        ApiService.getFinancialPerformance()
+        ApiService.getFinancialPerformance(),
+        isLeadership ? ApiService.getAISuggestions() : Promise.resolve(null),
     ]);
 
     const financialData = financialRes.data || [];
@@ -216,12 +372,25 @@ window.renderDashboard = async () => {
                 <div class="widget-body" style="max-height: 300px; overflow-y: auto;">${alertsSection}</div>
             </div>
             ${UIComponents.createStageCard(stage_counts)}
-        </div>`;
+        </div>
+
+        ${isLeadership ? `
+        <!-- AI Suggestions & Coaching Section — visible to brokerage heads only -->
+        <div class="widget-card ai-suggestions-section" style="grid-column: 1 / -1;">
+            <div class="ai-suggestions-header">
+                <i data-lucide="sparkles"></i>
+                <h3>🤖 AI Suggestions</h3>
+            </div>
+            ${renderAISuggestionCards(aiRes)}
+        </div>` : ''}`;
 
     window.postRenderHooks = window.postRenderHooks || {};
     window.postRenderHooks['dashboard'] = () => {
         DashboardCharts.renderRevenueChart(revenue_forecast_detail);
         DashboardCharts.renderFinancialChart(financial_performance_detail);
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
     };
 
     return html;

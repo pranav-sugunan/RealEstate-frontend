@@ -95,6 +95,10 @@ class ApiService {
     static async getUserProfile() {
         return this.fetch('/users/profile');
     }
+
+    static async getAISuggestions(limit = 10) {
+        return this.fetch(`/ai/suggestions?limit=${limit}`);
+    }
 }
 
 window.ApiService = ApiService;
