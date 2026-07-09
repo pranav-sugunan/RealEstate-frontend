@@ -96,8 +96,14 @@ class ApiService {
         return this.fetch('/users/profile');
     }
 
-    static async getAISuggestions(limit = 10) {
+    static async getAISuggestions(limit = 1000) {
         return this.fetch(`/ai/suggestions?limit=${limit}`);
+    }
+
+    static async deleteTranscript(transcriptId) {
+        return this.fetch(`/ai/suggestions/${transcriptId}`, {
+            method: 'DELETE'
+        });
     }
 }
 

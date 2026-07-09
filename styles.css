@@ -1249,6 +1249,46 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: var(--spacing-lg);
+  max-height: 620px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for the suggestions grid */
+.ai-suggestions-grid::-webkit-scrollbar {
+  width: 6px;
+}
+.ai-suggestions-grid::-webkit-scrollbar-track {
+  background: var(--bg-page, #f8fafc);
+  border-radius: 3px;
+}
+.ai-suggestions-grid::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+.ai-suggestions-grid::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Delete button on each suggestion card */
+.ais-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--danger, #ef4444);
+  background: transparent;
+  border: 1px solid var(--danger, #ef4444);
+  border-radius: var(--radius-sm, 4px);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  line-height: 1;
+}
+.ais-delete-btn:hover {
+  background: var(--danger, #ef4444);
+  color: #fff;
 }
 
 /* Individual suggestion card */

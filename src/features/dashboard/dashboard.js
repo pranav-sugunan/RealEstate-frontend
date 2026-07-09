@@ -147,6 +147,12 @@ const _buildSuggestionCardHTML = (s) => {
             </div>
             <p class="ais-block-text">${s.suggestion || '—'}</p>
         </div>
+
+        <div class="ais-delete-row" style="text-align: right; margin-top: 10px;">
+            <button class="ais-delete-btn" onclick="window.deleteTranscript('${s.transcript_id}')">
+                🗑 Delete
+            </button>
+        </div>
     </div>`;
 };
 
@@ -175,6 +181,22 @@ window.filterAISuggestions = () => {
     // Update count badge
     const badge = document.getElementById('ais-count-badge');
     if (badge) badge.textContent = filtered.length;
+};
+
+window.deleteTranscript = async (transcriptId) => {
+    if (!confirm('Are you sure you want to delete this transcript?')) return;
+    try {
+        const res = await ApiService.deleteTranscript(transcriptId);
+        if (res.success || res.status_code === 200) {
+            _aiSuggestionsCache = _aiSuggestionsCache.filter(s => s.transcript_id !== transcriptId);
+            window.filterAISuggestions();
+        } else {
+            alert('Failed to delete transcript.');
+        }
+    } catch (e) {
+        console.error('Error deleting transcript:', e);
+        alert('An error occurred while deleting.');
+    }
 };
 
 /**
@@ -215,8 +237,7 @@ const renderAISuggestionCards = (aiRes) => {
 
     const cards = _aiSuggestionsCache.map(_buildSuggestionCardHTML).join('');
 
-    return `${filterBar}<div id="ais-cards-grid" class="ai-suggestions-grid">${cards}</div>`;
-};
+    return `${filterBar}<div id="ais-cards-grid" class="ai-suggestions-grid">${cards}</div>`;};
 
 window.renderDashboard = async () => {
     const authority = AuthService.getStoredAuthority();
